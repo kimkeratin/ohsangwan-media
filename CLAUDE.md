@@ -20,7 +20,7 @@
 - 기존 문서는 ifVersion 필수, merge/update만, log 배열은 기존 항목 유지 후 추가.
 
 ## 매일 제작 순서
-1. **잔액 확인** `vidiq_balance`. 두 편에 약 52크레딧(내레이션 1회 최대 28 + 합성 편당 약 12). 60 이상이면 2편, 30~59면 1편(18:30 슬롯), 30 미만이면 제작하지 않고 감독에게 알린다.
+1. **잔액 확인** `vidiq_balance`. 두 편에 약 52크레딧(내레이션 1회 최대 28 + 합성 편당 약 12). 60 이상이면 2편, 30~59면 1편(12:30 슬롯), 30 미만이면 제작하지 않고 감독에게 알린다.
 2. **주제 2개** 선정: 웹 검색으로 원 논문·공공기관·전문매체 근거 확인. 점수(호기심25 반전20 시각15 깊이15 공유10 시의성10 제작5) 80점 이상만.
 3. **대본**: 영상당 8~10문장, 전체 220~260자. 각 문장 = 자막 1개 = 내레이션 1줄. 첫 문장은 훅(제목의 약속을 바로 확인 + 닫히지 않는 질문). 마지막 문장은 결론/반전 한 방.
 4. **내레이션**: `vidiq_voiceover_generate` 한 번에 두 편의 문장을 모두 `scriptLines`로 보낸다(1,000자 이하라 최대 28크레딧). 목소리는 크리스 `PDoCXqBQFGsvfO0hNkEs` 고정. 결과의 lines(startSeconds, durationSeconds)를 편별로 나눠 저장. 오디오 파일은 받지 않는다(이 환경에서 assets.vidiq.com 접근 불가).
@@ -28,7 +28,7 @@
 6. **렌더**: `python3 studio/render_timed.py studio/episodes/<id>.py timings.json out/<id>.mp4` → 출력된 voiceover 값 기록. 렌더 전 핵심 프레임 몇 장을 `engine.still()`로 뽑아 직접 보고 글자 잘림·겹침을 고친다. 영상은 무음이다.
 7. **올리기**: `out/<id>.mp4`를 이 저장소 `media/YYYYMMDD_<id>.mp4`로 커밋·푸시 → `vidiq_video_upload` url=`https://raw.githubusercontent.com/kimkeratin/ohsangwan-media/main/media/...` → 받은 videoUrl로 `vidiq_compose`(format vertical, 장면 1개 type video duration=video_seconds, voiceover={audioUrl: 내레이션 mcpJobId, startAtSeconds, trimStartSeconds, durationSeconds}, captions {style:"none"}) → `vidiq_job_poll` 완료 → 합성 videoUrl을 다시 `vidiq_video_upload` url로 → uploadId.
 8. **썸네일**: `studio/thumbs_example.py`처럼 1080×1920 PNG. 썸네일 문구는 제목과 다른 단어. `vidiq_upload_image`는 공개 URL로(raw.githubusercontent.com에 push한 PNG).
-9. **게시 초안** `vidiq_social_post_draft_create`: platformAccountId `UCCpX8qvPys49d6NG1INOuBA`, privacyStatus `public`, publishAt 첫 편 당일 18:30 KST(+09:00), 둘째 편 다음날 00:30 KST, title, text(설명+출처+해시태그), tags, thumbnailImageId. 두 편은 각각 별도 초안.
+9. **게시 초안** `vidiq_social_post_draft_create`: platformAccountId `UCCpX8qvPys49d6NG1INOuBA`, privacyStatus `public`, publishAt 첫 편 당일 12:30 KST(+09:00), 둘째 편 당일 18:30 KST, title, text(설명+출처+해시태그), tags, thumbnailImageId. 두 편은 각각 별도 초안.
 10. **감독 승인 대기**: 두 초안의 제목·게시 시각·설명 요약을 보여 주고 "승인"을 기다린다. 승인 전에는 절대 `vidiq_social_post_publish`를 호출하지 않는다. 감독이 이 세션에서 "승인"하면 그때 두 초안을 publish 한다.
 11. 컷룸에 기록(status script_review→video_review→publish_ready, 영상·초안 id, 사용 크레딧).
 
