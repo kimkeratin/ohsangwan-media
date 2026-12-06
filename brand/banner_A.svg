@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440">
+<defs><radialGradient id="bg" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#1c2a48"/><stop offset="1" stop-color="#04060a"/></radialGradient>
+<filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+<radialGradient id="h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3d7bff" stop-opacity=".35"/><stop offset="1" stop-color="#3d7bff" stop-opacity="0"/></radialGradient></defs>
+<rect width="2560" height="1440" fill="url(#bg)"/>
+<ellipse cx="1280" cy="720" rx="900" ry="300" fill="url(#h)"/>
+<g fill="#fff"><circle cx="300" cy="300" r="3" opacity=".5"/><circle cx="520" cy="1120" r="4" opacity=".4"/><circle cx="2200" cy="340" r="3" opacity=".5"/><circle cx="2350" cy="1050" r="4" opacity=".35"/><circle cx="160" cy="800" r="2.5" opacity=".4"/><circle cx="1980" cy="1200" r="2.5" opacity=".4"/><circle cx="900" cy="260" r="2" opacity=".4"/><circle cx="1700" cy="200" r="3" opacity=".4"/></g>
+<path d="M 600 712 L 668 778 L 800 634" fill="none" stroke="#3d7bff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" opacity=".5" filter="url(#g)"/>
+<path d="M 600 712 L 668 778 L 800 634" fill="none" stroke="#6ea4ff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="800" cy="634" r="16" fill="#fff"/>
+<text x="860" y="748" font-family="Noto Sans CJK KR" font-weight="900" font-size="156" fill="#fff" letter-spacing="-4">오늘 상식 <tspan fill="#6ea4ff">완료</tspan></text>
+<text x="1280" y="868" font-family="Noto Sans CJK KR" font-weight="500" font-size="52" fill="#aab6cc" text-anchor="middle">몰라도 되는데, 들으면 재밌는 과학이야기</text>
+</svg>
