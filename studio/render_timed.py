@@ -7,7 +7,7 @@ compose 할 때 voiceover.startAtSeconds = LEAD, trimStartSeconds = 첫 줄 star
 import sys, json, importlib.util, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import render
-LEAD, TAIL = 0.3, 1.0
+LEAD, TAIL = 0.2, 0.6
 path, tj, out = sys.argv[1:4]
 spec = importlib.util.spec_from_file_location("ep", path); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
 v = mod.v
