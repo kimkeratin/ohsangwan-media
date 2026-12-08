@@ -98,7 +98,8 @@ class Video:
         scale = lerp(0.82, 1.0, pop)
         if k < 1:   # 가운데 제목 뒤 어둡게
             out.append(f'<rect width="{W}" height="{H}" fill="#000" fill-opacity="{0.55 * (1 - k):.3f}"/>')
-        out.append(f'<g transform="translate(540 {y0:.1f}) scale({scale:.3f}) translate(-540 {-y0:.1f})">')
+        t_op = eio(prog(T, self.HOOK * 0.55, self.HOOK)) if self.hook_art else 1.0   # 썸네일 그림 위에 제목이 겹치지 않게
+        out.append(f'<g opacity="{t_op:.3f}" transform="translate(540 {y0:.1f}) scale({scale:.3f}) translate(-540 {-y0:.1f})">')
         for i, line in enumerate(self.title_lines):
             out.append(txt(540, y0 + i * lh, rich(line, self.accent), round(size), weight=900,
                            extra='stroke="#05070b" stroke-width="10" stroke-linejoin="round" paint-order="stroke"'))
@@ -117,6 +118,7 @@ class Video:
             if a <= T < b:
                 inn = eo(prog(T, a, a + 0.22)); out = 1 - prog(T, b - 0.15, b)
                 op = min(inn, out)
+                if self.hook_art: op *= eio(prog(T, self.HOOK * 0.55, self.HOOK))
                 lines = text.split("\n")
                 size = 58
                 while max(measure(plain(l), size) for l in lines) > 900 and size > 44: size -= 2
