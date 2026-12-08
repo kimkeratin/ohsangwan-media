@@ -1,4 +1,4 @@
-"""쓰레기 상식 — SVG 모션그래픽 렌더 엔진.
+"""오늘 상식 완료 — SVG 모션그래픽 렌더 엔진.
 각 프레임을 SVG로 만들고 rsvg-convert로 래스터화해 ffmpeg로 인코딩한다."""
 import math, subprocess, sys, os, random, re
 from multiprocessing import Pool
@@ -77,14 +77,34 @@ class Video:
                 '<stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity="0"/>'
                 '<stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient></defs>')
 
+    HOOK = 1.0   # 첫 1초: 제목이 화면 가운데 크게 → 위로 올라가 자리 잡음 (피드 첫인상 = 썸네일)
+
+    def title_size(self, base):
+        size = base
+        while max(measure(plain(l), size, "black") for l in self.title_lines) > 980 and size > 56: size -= 2
+        return size
+
     def header(self, T):
-        x = eo(prog(T, 0.0, 0.5))
-        out = [f'<g opacity="{x:.3f}">']
-        out.append(f'<rect x="{540 - 120}" y="196" width="240" height="44" rx="22" fill="{self.accent}" fill-opacity=".16"/>')
-        out.append(txt(540, 227, esc(self.tag), 24, fill=self.accent, weight=700))
+        out = []
+        # 제목: 0~0.55s 가운데 크게, 0.55~1.0s 위로 이동하며 작아짐
+        k = eio(prog(T, self.HOOK * 0.55, self.HOOK))
+        big, small = self.title_size(118), self.title_size(84)
+        size = lerp(big, small, k)
+        lh = size * 1.22
+        n = len(self.title_lines)
+        y0 = lerp(880 - lh * (n - 1) / 2, 318, k)
+        pop = back(prog(T, 0.0, 0.3)) if T < 0.3 else 1.0
+        scale = lerp(0.82, 1.0, pop)
+        if k < 1:   # 가운데 제목 뒤 어둡게
+            out.append(f'<rect width="{W}" height="{H}" fill="#000" fill-opacity="{0.55 * (1 - k):.3f}"/>')
+        out.append(f'<g transform="translate(540 {y0:.1f}) scale({scale:.3f}) translate(-540 {-y0:.1f})">')
         for i, line in enumerate(self.title_lines):
-            out.append(txt(540, 312 + i * 76, rich(line, self.accent), 62, weight=900))
+            out.append(txt(540, y0 + i * lh, rich(line, self.accent), round(size), weight=900,
+                           extra='stroke="#05070b" stroke-width="10" stroke-linejoin="round" paint-order="stroke"'))
         out.append('</g>')
+        tag_op = prog(T, self.HOOK * 0.7, self.HOOK)
+        out.append(f'<g opacity="{tag_op:.3f}"><rect x="{540 - 110}" y="186" width="220" height="40" rx="20" fill="{self.accent}" fill-opacity=".16"/>')
+        out.append(txt(540, 214, esc(self.tag), 22, fill=self.accent, weight=700) + '</g>')
         # 진행 바
         p = T / self.duration
         out.append(f'<rect x="80" y="150" width="920" height="5" rx="2.5" fill="#fff" fill-opacity=".12"/>')
@@ -121,6 +141,7 @@ class Video:
                 t = T - acc
                 fade = eo(prog(t, 0, 0.28)) if k > 0 else 1.0
                 fade *= 1 - prog(t, d - 0.18, d) if k < len(self.scenes) - 1 else 1.0
+                if k == 0: fade *= lerp(0.35, 1.0, eio(prog(T, self.HOOK * 0.55, self.HOOK)))
                 body = f'<g opacity="{fade:.3f}">{fn(t, d)}</g>'
                 break
             acc += d
