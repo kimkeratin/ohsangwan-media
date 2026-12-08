@@ -152,6 +152,14 @@ class Video:
                 f'<rect width="{W}" height="{H}" fill="url(#bg)"/>{body}'
                 f'<rect width="{W}" height="{H}" fill="url(#vign)"/>{self.header(T)}{self.caption(T)}</svg>')
 
+def image_art(path):
+    """사진/AI 그림 파일을 1080x1920 화면에 꽉 채우는 SVG 조각(hook_art용)."""
+    import base64
+    ext = "png" if path.lower().endswith(".png") else "jpeg"
+    data = base64.b64encode(open(path, "rb").read()).decode()
+    return (f'<image href="data:image/{ext};base64,{data}" x="0" y="0" width="{W}" height="{H}" '
+            'preserveAspectRatio="xMidYMid slice"/>')
+
 def _raster(svg):
     return subprocess.run(["rsvg-convert", "-f", "png"], input=svg.encode(), capture_output=True, check=True).stdout
 

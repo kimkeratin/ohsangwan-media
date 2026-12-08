@@ -29,13 +29,13 @@
 5. **사실 검증**: 원 논문·공공기관·대학·전문매체 2곳 이상으로 핵심 수치와 주장을 확인하고 출처를 설명란과 컷룸에 기록.
 
 ## 매일 제작 순서
-1. **잔액 확인** `vidiq_balance`. 하루 목표 약 58크레딧: 내레이션 28(두 편 한 번에) + 합성 편당 약 12 + 리서치(일요일 30, 평일 0~5) + 썸네일 채점(2주에 한 번). 60 미만이면 1편, 30 미만이면 멈추고 알린다.
+1. **잔액 확인** `vidiq_balance`. 하루 목표 약 82크레딧: 내레이션 28(두 편 한 번에) + 합성 편당 약 12 + **AI 썸네일 그림 편당 12** + 리서치(일요일 30, 평일 0~5) + 썸네일 채점(2주에 한 번). 85 미만이면 1편, 40 미만이면 멈추고 알린다.
    1-1. **빈 슬롯 확인**: `vidiq_social_post_list`와 컷룸에서 오늘 12:30·18:30에 이미 예약/승인 대기 중인 게시물이 있으면 그 슬롯은 건너뛰고 빈 슬롯 수만큼만 만든다.
 2. **리서치 → 주제 선정** (위 리서치 절차).
 3. **대본**: 영상당 9~11문장, 전체 **280~330자**. 각 문장 = 자막 1개 = 내레이션 1줄. 첫 문장 훅(제목의 약속을 바로 확인 + 닫히지 않는 질문), 중간에 구체적 원리와 수치, 마지막은 결론/반전 한 방.
 4. **내레이션**: `vidiq_voiceover_generate` 한 번에 그날 모든 편의 문장을 `scriptLines`로(1,000자 이하면 최대 28크레딧). 목소리는 크리스 `PDoCXqBQFGsvfO0hNkEs` 고정. **각 줄 맨 앞에 `[fast] ` 태그**를 붙여 살짝 빠르게(시험 결과 약 6% 빨라짐). 결과의 lines(startSeconds, durationSeconds)를 편별로 나눠 저장. 오디오 파일은 받지 않는다(assets.vidiq.com 접근 불가).
 5. **장면 코드**: `studio/episodes/<id>.py` 를 새로 쓴다. `wood_frog.py`(최신 기준), `reindeer_eyes.py`, `ice_slippery.py` 참고. engine.py의 Video(이름, 상단 제목 2줄, 강조색), scene(길이, 함수), cap(시작, 끝, 자막). 자막 `**강조**`=강조색, `~~강조~~`=금색. 일러스트는 SVG로 직접 그리고 3~5초마다 새 정보. 실존 캐릭터·로고·사진 금지.
-   - **훅 화면(엔진 자동, 12/8 감독 지시)**: 첫 1초는 상단 제목이 화면 가운데에 크게(약 118px, 외곽선) 뜨고 위로 올라가 자리 잡는다. 쇼츠는 피드에서 썸네일 없이 바로 재생되고, 자동 업로드분은 채널 목록에도 영상 화면이 썸네일로 뜨므로 상단 제목은 짧고 분명하게(제목 줄마다 980px 안, 핵심어는 `**강조**`). **썸네일 A 그림을 `v.hook_art`(SVG 조각)로 넣으면 첫 0.6초는 그 그림으로 시작해 장면으로 넘어간다** — 첫 화면 = 썸네일. 가능하면 매번 넣는다.
+   - **훅 화면(엔진 자동, 12/8 감독 지시)**: 첫 1초는 상단 제목이 화면 가운데에 크게(약 118px, 외곽선) 뜨고 위로 올라가 자리 잡는다. 쇼츠는 피드에서 썸네일 없이 바로 재생되고, 자동 업로드분은 채널 목록에도 영상 화면이 썸네일로 뜨므로 상단 제목은 짧고 분명하게(제목 줄마다 980px 안, 핵심어는 `**강조**`). **썸네일 A(AI 그림)를 `v.hook_art = image_art('media/YYYYMMDD_<id>_AI_thumb.jpg')`로 넣으면 첫 0.6초는 그 그림으로 시작해 장면으로 넘어간다** — 첫 화면 = 썸네일. 매번 넣는다.
    - 상단 제목이 84px로 커졌으므로 장면 그림은 **y=470 아래**에 둔다(제목과 겹침 금지). 0.25초·0.75초·1.5초 스틸로 훅을 꼭 확인.
 6. **렌더**: 프레임 몇 장을 `engine.still()`로 뽑아 직접 보고 글자 잘림·겹침을 고친 뒤 `python3 studio/render_timed.py studio/episodes/<id>.py timings.json out/<id>.mp4` → 출력된 video_seconds와 voiceover 값을 기록. 영상은 무음.
 7. **올리기**: `media/YYYYMMDD_<id>.mp4`로 커밋·푸시 → `vidiq_video_upload` url=`https://raw.githubusercontent.com/kimkeratin/ohsangwan-media/main/media/...` → 그 videoUrl로 `vidiq_compose`(format vertical, 장면 1개 type video duration=video_seconds, voiceover={audioUrl: 내레이션 mcpJobId, startAtSeconds, trimStartSeconds, durationSeconds}, captions {style:"none"}) → `vidiq_job_poll` 완료 → 합성 videoUrl을 `vidiq_video_upload` url로 → uploadId.
@@ -55,13 +55,15 @@
   - **위기·긴장감**: 번개·빛·균열·얼음 같은 에너지 효과, 강한 역광과 글로우
   - **이상한 디테일 하나**: 평범한 그림에 딱 하나 이상한 점(파란 눈, 거꾸로 흐르는 물)
 - **오마주의 선**: 영화·만화·게임 캐릭터(스파이더맨 등)와 그 상징(슈트 무늬, 마스크, 로고, 대표 포즈를 그대로)은 그리지 않는다 — 저작권 문제로 채널이 막힐 수 있다. 대신 장르 분위기(히어로 영화 포스터의 구도·조명, 공포 영화의 역광)는 빌려도 된다. 캐릭터 없이 '그 느낌'만.
-- 1080×1920 PNG, SVG로 직접 그린다. 견본: `studio/episodes/sample_spider_visual.py`(번개 구름으로 끌려 올라가는 거미 정면 클로즈업). **시안 3개**:
-  A. 영화 포스터형: 불가능해 보이는 장면 + 극적 조명, 글자 없음 또는 2~4단어
-  B. 스케일 대비형: 아주 작은 것과 아주 큰 것을 한 화면에
-  C. 미스터리 클로즈업: 주인공의 이상한 디테일 하나를 화면 가득
+- **감독 지시(12/8): 썸네일만큼은 퀄을 올린다 + 징그럽지 않게.** 견본: `media/20261208_spider_AI_thumb.jpg`(감독 확인용 첫 시험작).
+- **A = AI 그림(메인, 매일)**: `vidiq_image_generate` aspectRatio "9:16", model 지정 안 함(12크레딧), 한 번에 그날 편 수만큼 images 배열로. `vidiq_job_poll`로 받으면 결과 이미지가 로컬 파일로도 저장되니 그것을 `media/YYYYMMDD_<id>_AI_thumb.jpg`로 복사해 커밋. 라이브러리 등록은 `vidiq_upload_image`(image=결과 imageUrl).
+  - 프롬프트 틀: "Vertical 9:16 cinematic 3D animated movie still, stylized and cute, not photorealistic, not scary." + 주인공(귀엽게: 큰 반짝이는 눈, 둥근 몸, 부드러운 질감, 미소) + **영상의 핵심 현상을 한 장면으로**(불가능해 보이는 순간) + 낮은 카메라 각도·극적 림라이트(두 색 대비)·얕은 심도·분위기 + "Lower fifth of the image is soft blurred background with nothing important. No text, no letters, no logos, no human characters."
+  - 금지: 실사풍(사진처럼 보이게), 징그러운 클로즈업(곤충 다리 털·이빨·피부병변 등 디테일 강조), 실존 캐릭터·브랜드, 영상에 없는 현상.
+  - 받은 그림은 직접 보고 확인: 주인공이 귀엽고 1초 안에 '무슨 일이지?'가 보이는지, 이상한 손가락·다리 수·글자 깨짐이 없는지. 문제 있으면 프롬프트를 고쳐 1회만 다시(추가 12).
+- B·C = SVG 직접(무료): B 스케일 대비형, C 미스터리 클로즈업. 2주 채점 때 A와 비교용.
 - 공통: 폭 200px 축소본을 직접 보고 1초 안에 '뭔지 + 이상하다'가 보이는지 확인. 하단 20%와 오른쪽 아래(재생 UI)에는 중요한 요소 금지. 영상이 실제로 보여 주는 현상만(없는 위험·거짓 장면 금지).
 - 리서치 때 본 아웃라이어 썸네일의 공통 패턴을 참고하되 베끼지 않는다.
-- 세 장 모두 raw.githubusercontent.com에 push → `vidiq_upload_image`(url) → imageId 3개. 초안엔 A를 넣고, 게시 후 12번 단계에서 점수로 최종 결정.
+- B·C는 raw.githubusercontent.com에 push → `vidiq_upload_image`(url) → imageId. 초안엔 A(AI)를 넣고, 게시 후 12번 단계에서 점수로 최종 결정.
 - **반영 확인**: API로 넣은 썸네일이 쇼츠 목록에 안 보일 수 있다(12/8 확인: 자동 업로드 4편 모두 영상 화면이 뜸). 승인 메시지에 썸네일 A의 raw 링크를 함께 주고 "유튜브 앱 → 영상 수정 → 썸네일에서 바꿀 수 있어요"라고 한 줄 안내한다.
 
 ## 컷룸(제작 기록)
