@@ -51,6 +51,7 @@ class Video:
         self.name, self.title_lines, self.accent, self.bg, self.tag = name, title_lines, accent, bg, tag
         self.scenes, self.caps = [], []
         self.warp = None  # [(new_a, new_b, old_a, old_b)]
+        self.hook_art = None  # 썸네일 A 그림(SVG 조각, 1080x1920). 있으면 첫 1초는 이 그림으로 시작
 
     def scene(self, dur, fn): self.scenes.append((dur, fn))
     def cap(self, a, b, text): self.caps.append((a, b, text))
@@ -87,13 +88,13 @@ class Video:
     def header(self, T):
         out = []
         # 제목: 0~0.55s 가운데 크게, 0.55~1.0s 위로 이동하며 작아짐
-        k = eio(prog(T, self.HOOK * 0.55, self.HOOK))
+        k = 1.0 if self.hook_art else eio(prog(T, self.HOOK * 0.55, self.HOOK))
         big, small = self.title_size(118), self.title_size(84)
         size = lerp(big, small, k)
         lh = size * 1.22
         n = len(self.title_lines)
         y0 = lerp(880 - lh * (n - 1) / 2, 318, k)
-        pop = back(prog(T, 0.0, 0.3)) if T < 0.3 else 1.0
+        pop = 1.0 if self.hook_art else (back(prog(T, 0.0, 0.3)) if T < 0.3 else 1.0)
         scale = lerp(0.82, 1.0, pop)
         if k < 1:   # 가운데 제목 뒤 어둡게
             out.append(f'<rect width="{W}" height="{H}" fill="#000" fill-opacity="{0.55 * (1 - k):.3f}"/>')
@@ -141,10 +142,12 @@ class Video:
                 t = T - acc
                 fade = eo(prog(t, 0, 0.28)) if k > 0 else 1.0
                 fade *= 1 - prog(t, d - 0.18, d) if k < len(self.scenes) - 1 else 1.0
-                if k == 0: fade *= lerp(0.35, 1.0, eio(prog(T, self.HOOK * 0.55, self.HOOK)))
+                if k == 0 and not self.hook_art: fade *= lerp(0.35, 1.0, eio(prog(T, self.HOOK * 0.55, self.HOOK)))
                 body = f'<g opacity="{fade:.3f}">{fn(t, d)}</g>'
                 break
             acc += d
+        if self.hook_art and T < self.HOOK:
+            body += f'<g opacity="{1 - eio(prog(T, self.HOOK * 0.6, self.HOOK)):.3f}">{self.hook_art}</g>'
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{self.defs()}'
                 f'<rect width="{W}" height="{H}" fill="url(#bg)"/>{body}'
                 f'<rect width="{W}" height="{H}" fill="url(#vign)"/>{self.header(T)}{self.caption(T)}</svg>')
