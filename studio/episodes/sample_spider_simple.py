@@ -2,7 +2,7 @@
 import math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from thumb_simple import make
-E = "#5fd8ff"
+E = "#5fd8ff"  # = PALETTE cyan
 cx, cy = 540, 1130
 sub = []
 # 빛나는 실(위로 부채꼴) — 유일한 발광 요소
@@ -27,4 +27,4 @@ sub.append(f'<circle cx="{cx}" cy="{cy+40}" r="96" fill="#0a0d18"/>')
 sub.append(f'<ellipse cx="{cx}" cy="{cy-110}" rx="154" ry="144" fill="none" stroke="{E}" stroke-width="3" opacity=".5"/>')
 for dx in (-32, 32):  # 눈(작게 빛남)
     sub.append(f'<circle cx="{cx+dx}" cy="{cy+40}" r="20" fill="{E}" filter="url(#soft)"/><circle cx="{cx+dx}" cy="{cy+40}" r="11" fill="#eaffff"/>')
-make(sys.argv[1], ["날개 없는 거미가", "**전기**로 난다?"], E, "".join(sub), pill="바람 0", bg=("#1c2350", "#04050c"))
+make(sys.argv[1], ["거미가 하늘을", "**전기**로 난다?"], "cyan", "".join(sub), pill="바람 0")
