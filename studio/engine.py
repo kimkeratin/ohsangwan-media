@@ -72,7 +72,7 @@ class Video:
 
     def defs(self):
         a, b = self.bg
-        return (f'<defs><radialGradient id="bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="{a}"/>'
+        return (f'<defs>{getattr(self, "defs_extra", "")}<radialGradient id="bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="{a}"/>'
                 f'<stop offset="1" stop-color="{b}"/></radialGradient>'
                 '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>'
                 '<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>'
