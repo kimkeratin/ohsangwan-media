@@ -87,7 +87,15 @@ def ui_layer(t, extra):
     text(ui, 135, 38, "아빠 해마?", (255, 225, 77), size=2, center=True)
     extra(ui); return ui
 
-def frame(T):
+NES = [(0,0,0),(252,252,252),(188,188,188),(124,124,124),(60,188,252),(0,120,248),(0,88,248),(104,136,252),(164,228,252),(0,232,216),(88,216,84),(0,168,0),(0,120,0),
+       (248,184,0),(252,160,68),(228,92,16),(248,120,88),(248,56,0),(248,164,192),(248,120,248),(172,124,0),(240,208,176),(252,224,168),(248,216,120),(136,20,0),(80,48,0)]
+
+def eight(bg):
+    pal = Image.new('P', (1, 1)); flat = [c for rgb in NES for c in rgb]; pal.putpalette(flat + [0] * (768 - len(flat)))
+    sm = bg.convert('RGB').resize((68, 120), Image.BOX).quantize(palette=pal, dither=Image.Dither.NONE).convert('RGBA')
+    return sm.resize((1088, 1920), Image.NEAREST).crop((4, 0, 1084, 1920))
+
+def frame(T, bits=16):
     t = int(T / STEP) * STEP; bob = 1 if int(t * 4) % 2 else 0
     bg = background(t); ex = lambda ui: None
     if t < 4:
@@ -131,7 +139,7 @@ def frame(T):
                 d = ImageDraw.Draw(ui); d.rectangle([150, 300, 256, 330], fill=(255, 225, 77)); d.rectangle([150, 300, 256, 330], outline=(20, 18, 42))
                 text(ui, 203, 307, "상식 완료!", (20, 18, 42), center=True, shadow=False)
             dialog(ui, "때가 되면 아빠가", "새끼를 직접 낳아요!", t, 16.2)
-    img = bg.resize((AW * AS, AH * AS), Image.NEAREST)
+    img = eight(bg) if bits == 8 else bg.resize((AW * AS, AH * AS), Image.NEAREST)
     img.alpha_composite(ui_layer(t, ex).resize((UW * US, UH * US), Image.NEAREST))
     return img.convert("RGB")
 
