@@ -51,6 +51,8 @@ class Video:
         self.name, self.title_lines, self.accent, self.bg, self.tag = name, title_lines, accent, bg, tag
         self.scenes, self.caps = [], []
         self.warp = None  # [(new_a, new_b, old_a, old_b)]
+        self.pixel = 0        # 픽셀아트 모드: 블록 크기(px). 6이면 그림을 180x320 픽셀로 그려 키운다. 글자는 선명하게 유지
+        self.pixel_colors = 32
         self.hook_art = None  # 썸네일 A 그림(SVG 조각, 1080x1920). 있으면 첫 1초는 이 그림으로 시작
 
     def scene(self, dur, fn): self.scenes.append((dur, fn))
@@ -128,7 +130,7 @@ class Video:
                 cy = 1340; top = cy - bh / 2
                 dy = (1 - inn) * 18
                 s = [f'<g opacity="{op:.3f}" transform="translate(0 {dy:.1f})">',
-                     f'<rect x="{540 - bw / 2:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="26" fill="#000" fill-opacity=".52"/>']
+                     (f'<rect x="{540 - bw / 2 - 6:.1f}" y="{top - 6:.1f}" width="{bw + 12:.1f}" height="{bh + 12:.1f}" fill="#f4f1e6"/><rect x="{540 - bw / 2:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{bh:.1f}" fill="#141824"/>' if self.pixel else f'<rect x="{540 - bw / 2:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="26" fill="#000" fill-opacity=".52"/>')]
                 for i, l in enumerate(lines):
                     s.append(txt(540, top + 20 + lh * i + lh * 0.74, rich(l, self.accent), size, weight=700))
                 s.append('</g>')
@@ -150,9 +152,43 @@ class Video:
             acc += d
         if self.hook_art and T < self.HOOK:
             body += f'<g opacity="{1 - eio(prog(T, self.HOOK * 0.6, self.HOOK)):.3f}">{self.hook_art}</g>'
+        if self.pixel:
+            # 그림 속 글자(<text>)는 픽셀화하면 깨지므로 빼내서 선명하게 위에 다시 얹는다(그림 위치 그대로 둘 것)
+            texts = re.findall(r"<text\b.*?</text>", body, flags=re.S)
+            body_art = re.sub(r"<text\b.*?</text>", "", body, flags=re.S)
+            crisp = "".join(t.replace("<text ", '<text stroke="#0d1018" stroke-width="8" paint-order="stroke" stroke-linejoin="round" ', 1) for t in texts)
+            body = body_art
+            art = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{self.defs()}'
+                   f'<rect width="{W}" height="{H}" fill="url(#bg)"/>{body}<rect width="{W}" height="{H}" fill="url(#vign)"/></svg>')
+            body = pixelate(art, self.pixel, self.pixel_colors)
+            return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{self.defs()}'
+                    f'{body}{crisp}{self.header(T)}{self.caption(T)}</svg>')
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{self.defs()}'
                 f'<rect width="{W}" height="{H}" fill="url(#bg)"/>{body}'
                 f'<rect width="{W}" height="{H}" fill="url(#vign)"/>{self.header(T)}{self.caption(T)}</svg>')
+
+def pixelate(svg, block=6, colors=32, outline="#0d1018"):
+    """SVG 그림을 저해상도로 그려 색 수를 줄이고, 모양마다 1픽셀 어두운 외곽선을 둘러 계단식으로 키운 <image> 조각(픽셀아트)."""
+    import base64, io
+    import numpy as np
+    from PIL import Image
+    w, h = W // block, H // block
+    png = subprocess.run(["rsvg-convert", "-f", "png", "-w", str(w), "-h", str(h)], input=svg.encode(), capture_output=True, check=True).stdout
+    q = Image.open(io.BytesIO(png)).convert("RGB").quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    idx = np.array(q); pal = np.array(q.getpalette()[:colors * 3]).reshape(-1, 3)
+    rgb = pal[idx].astype(np.int16)
+    if outline:
+        lum = rgb @ np.array([3, 6, 1]) / 10
+        oc = np.array([int(outline[i:i + 2], 16) for i in (1, 3, 5)])
+        edge = np.zeros(lum.shape, bool)
+        for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)):
+            nb = np.roll(np.roll(lum, dy, 0), dx, 1)
+            # 더 밝은 모양 바깥쪽(어두운 쪽) 픽셀에 외곽선
+            edge |= (nb - lum > 30)
+        rgb[edge] = oc
+    im = Image.fromarray(rgb.clip(0, 255).astype(np.uint8)).resize((W, H), Image.NEAREST)
+    buf = io.BytesIO(); im.save(buf, "PNG", compress_level=1)
+    return f'<image href="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}" x="0" y="0" width="{W}" height="{H}"/>'
 
 def image_art(path):
     """사진/AI 그림 파일을 1080x1920 화면에 꽉 채우는 SVG 조각(hook_art용)."""
