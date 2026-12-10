@@ -7,7 +7,10 @@
   "post": "a9a05308-af0c-4278-a4c7-3e0fec643961",
   "rev": "6f82e649",
   "newVideoId": "MBaABypHFS0",
-  "oldPrivate": true
+  "oldPrivate": true,
+  "title_v2": "순록 눈은 왜 겨울만 되면 파랗게 변할까?",
+  "thumb_v2": "media/remake/reindeer/thumb_v2.png",
+  "thumb_v2_applied": true
  },
  "ice": {
   "old": "ErO6EyWYi2Q",
@@ -17,7 +20,10 @@
   "post": "e9b3ad41-d2d3-46e8-afe2-6d8b24207bbc",
   "rev": "de5145b6",
   "newVideoId": "_8DhXq_evsA",
-  "oldPrivate": true
+  "oldPrivate": true,
+  "title_v2": "얼음이 미끄러운 이유, 학교에서 배운 건 틀렸다",
+  "thumb_v2": "media/remake/ice/thumb_v2.png",
+  "thumb_v2_applied": false
  },
  "woodfrog": {
   "old": "eoFRaJgWMTk",
@@ -27,7 +33,10 @@
   "post": "f7ccb67f-44da-42bb-96b4-57096d6cda30",
   "rev": "8652cd1b",
   "newVideoId": "WW0NDHUWvT4",
-  "oldPrivate": true
+  "oldPrivate": true,
+  "title_v2": "심장이 멈추고 꽁꽁 얼어도 봄에 살아나는 개구리",
+  "thumb_v2": "media/remake/woodfrog/thumb_v2.png",
+  "thumb_v2_applied": false
  },
  "cloud": {
   "old": "bfJSylLTDVY",
@@ -37,7 +46,10 @@
   "post": "3e16c879-bf54-412d-bf17-be0140131e6b",
   "rev": "3fcaaf6a",
   "newVideoId": "ynHuifPKsNI",
-  "oldPrivate": true
+  "oldPrivate": true,
+  "title_v2": "500톤짜리 구름은 왜 하늘에서 안 떨어질까?",
+  "thumb_v2": "media/remake/cloud/thumb_v2.png",
+  "thumb_v2_applied": false
  },
  "sun": {
   "old": "cKcs1i0R2ks",
@@ -47,7 +59,10 @@
   "post": "0df7c97c-e97e-4002-978d-1fb5a509193e",
   "rev": "f49e7738",
   "newVideoId": "hASQFj4tcIQ",
-  "oldPrivate": true
+  "oldPrivate": true,
+  "title_v2": "태양이 석탄처럼 탔다면 몇천 년 만에 꺼졌다",
+  "thumb_v2": "media/remake/sun/thumb_v2.png",
+  "thumb_v2_applied": false
  },
  "spider": {
   "old": "Fk0NPrW7TE8",
@@ -57,7 +72,10 @@
   "post": "758b6823-4df0-4152-b82f-43e99676fa38",
   "rev": "74112676",
   "newVideoId": "fpkway6xjgY",
-  "oldPrivate": true
+  "oldPrivate": true,
+  "title_v2": "날개 없는 거미가 하늘 4km까지 나는 방법",
+  "thumb_v2": "media/remake/spider/thumb_v2.png",
+  "thumb_v2_applied": false
  },
  "geminid": {
   "old": "zKSJQaeu5kU",
@@ -67,7 +85,10 @@
   "post": "849b12f9-c1bc-47f1-a904-8420dc300958",
   "rev": "c876de30",
   "newVideoId": "Jh2K3zIbSS8",
-  "oldPrivate": true
+  "oldPrivate": true,
+  "title_v2": "이번 주 별똥별을 만든 건 혜성이 아니라 돌덩이",
+  "thumb_v2": "media/remake/geminid/thumb_v2.png",
+  "thumb_v2_applied": false
  },
  "seahorse": {
   "old": "KrNxFl7igC4",
@@ -77,11 +98,15 @@
   "post": "3d71f301-c668-48b2-8acd-08940d1cda67",
   "rev": "4f29628d",
   "newVideoId": "j8Qa87IbTi0",
-  "oldPrivate": true
+  "oldPrivate": true,
+  "title_v2": "해마는 아빠가 임신한다, 태반까지 만들어서",
+  "thumb_v2": "media/remake/seahorse/thumb_v2.png",
+  "thumb_v2_applied": false
  },
  "_pillar_1830": {
   "postId": "dae1b06c-1fb9-4772-b6ac-d0dfd039d553",
   "videoId": "_O9u9BLWJI4",
-  "publishAt": "2026-12-10T18:30:00+09:00"
+  "publishAt": "2026-12-10T18:30:00+09:00",
+  "title_v2": "가로등 위로 솟는 빛기둥, 빛을 쏜 게 아니다"
  }
 }
