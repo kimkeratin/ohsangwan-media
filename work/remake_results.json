@@ -1,16 +1,66 @@
 {
+ "reindeer": {
+  "old": "atla0XdkFDk",
+  "compose": "job_a44fdcd8-c4a5-4ffb-af61-027283ef2825",
+  "upload": "1fa760a5-351f-4496-bee5-e36f950d71e9",
+  "thumb": "b3d10745-cab2-4bfb-9cde-db1d04d5e0e4",
+  "post": "a9a05308-af0c-4278-a4c7-3e0fec643961",
+  "rev": "6f82e649"
+ },
+ "ice": {
+  "old": "ErO6EyWYi2Q",
+  "compose": "job_de8596cb-facb-428e-9195-d79e4dd7e138",
+  "upload": "eb44e9e7-6ae8-4881-8580-6d2addb3986c",
+  "thumb": "ed9a8460-0d52-4a60-8232-5f6b25511e81",
+  "post": "e9b3ad41-d2d3-46e8-afe2-6d8b24207bbc",
+  "rev": "de5145b6"
+ },
+ "woodfrog": {
+  "old": "eoFRaJgWMTk",
+  "compose": "job_60828d16-1b2a-4c5a-8927-bd77af437520",
+  "upload": "81f389a4-d689-40a4-8778-578c1d0a6b9b",
+  "thumb": "56755647-6ad1-4011-b3fd-978cd9fcd3d6",
+  "post": "f7ccb67f-44da-42bb-96b4-57096d6cda30",
+  "rev": "8652cd1b"
+ },
  "cloud": {
   "old": "bfJSylLTDVY",
   "compose": "job_a307f576-3b2d-4daa-86d2-2f168e15f108",
-  "url": "https://assets.vidiq.com/compositions/2749e7dc-6bc6-4040-87ad-b59a0e35dddb/snj1fddd773dv9c7azkzk8se.mp4"
+  "upload": "9a42ba0b-e666-4775-9ca9-7100985957ff",
+  "thumb": "4cdfa781-77bd-4842-bf9b-3f1e62910284",
+  "post": "3e16c879-bf54-412d-bf17-be0140131e6b",
+  "rev": "3fcaaf6a"
  },
  "sun": {
   "old": "cKcs1i0R2ks",
   "compose": "job_345f8a7f-958c-4fdc-94a6-d6f41f67268a",
-  "url": "https://assets.vidiq.com/compositions/2749e7dc-6bc6-4040-87ad-b59a0e35dddb/pqdkiqmt471hzny1ln5sxbe7.mp4"
+  "upload": "d23adab1-77fd-42cb-948f-9cf53c597041",
+  "thumb": "3c39a131-9ede-4537-af26-7f073fb20524",
+  "post": "0df7c97c-e97e-4002-978d-1fb5a509193e",
+  "rev": "f49e7738"
  },
  "spider": {
   "old": "Fk0NPrW7TE8",
-  "compose": "job_2ea4fab4-d6d0-40d2-99e1-c59d4bcdf3f4"
+  "compose": "job_2ea4fab4-d6d0-40d2-99e1-c59d4bcdf3f4",
+  "upload": "ab5872db-af10-46a5-8714-aee35ffd2296",
+  "thumb": "499fe0b5-9b5c-44b8-a15c-4f2257923dfb",
+  "post": "758b6823-4df0-4152-b82f-43e99676fa38",
+  "rev": "74112676"
+ },
+ "geminid": {
+  "old": "zKSJQaeu5kU",
+  "compose": "job_6e90ba5a-8b32-40a1-8bad-ad7d861ef62b",
+  "upload": "276de7e9-cf29-40b0-90b8-f7ee6dfd21d5",
+  "thumb": "23ae7dd1-9cca-499d-8d51-775751564487",
+  "post": "849b12f9-c1bc-47f1-a904-8420dc300958",
+  "rev": "c876de30"
+ },
+ "seahorse": {
+  "old": "KrNxFl7igC4",
+  "compose": "job_26e02b57-180b-440c-a595-fe5603ae4291",
+  "upload": "c7ed9b4f-ddb9-42b7-81aa-3577de27f961",
+  "thumb": "e10a9f85-b31c-4bea-84cf-04664b6e998a",
+  "post": "3d71f301-c668-48b2-8acd-08940d1cda67",
+  "rev": "4f29628d"
  }
 }

@@ -19,6 +19,9 @@
   - 설명란에 "그림: AI로 만든 픽셀아트 일러스트(재현 그림)"를 적는다. vidIQ 이미지 생성은 쓰지 않는다.
 - **등장인물(12/10 감독 지시): 항상 귀여운 동물, 편마다 무작위.** `studio/critters.py`의 `pick(편id)`로 고른다(토끼·고양이·펭귄·곰·여우, 모두 노란 목도리). 챗지피티 프롬프트에도 그 동물을 반복 캐릭터로 적는다(예: "a small round fluffy white bunny wearing a yellow scarf, always small in the scene"). 사람 아이는 쓰지 않는다(주제 자체가 사람인 경우만 예외).
 - 그림을 못 받은 날의 대안: Claude가 직접 찍는 픽셀아트(`studio/px.py`, 견본 `sample_pixel_hamdori.py`). SVG 장면을 엔진 `v.pixel`로 자동 픽셀화한 것은 뭉개져서 쓰지 않는다(12/10 시험).
+- **12/10 감독 결정(채널 전면 개편): Claude가 직접 그린 픽셀아트를 채널 표준으로 삼는다.** 도구: `studio/px.py`(캔버스) + `studio/pxkit.py`(하늘·바다·우주·태양·지구·화살표 등 소품) + `studio/critters.py`(노란 목도리 동물; KINDS 외 EXTRA 햄스터·판다·병아리·쥐·너구리, `full=False`면 얼굴만) + `studio/remake.py`의 `make()`(장면 그림 → 썸네일 → 렌더 → `media/remake/<id>/`). 견본 `studio/episodes/remake_*.py`, `light_pillar_mypx.py`. 감독이 챗지피티 그림을 주면 그걸 우선 쓴다.
+  - 채널 프로필·배너: `studio/episodes/channel_branding.py` → `media/brand_pixel/profile_800.png`, `banner_2560x1440.png`(감독이 유튜브 채널 맞춤설정에서 직접 올림).
+  - 기존 8편 픽셀 리메이크 기록: `work/remake_results.json`(옛 videoId, 새 업로드·썸네일·초안 postId). 순록·얼음은 원래 무음이라 자막+배경음만.
 - 형식은 v2 규칙(2~2.5초 컷, 느린 줌, 처음 2.6초만 큰 질문, 외곽선 한 줄 자막, 효과음·공용 배경음, 끝 댓글 질문)을 그대로 따른다. 글자는 픽셀화하지 않고 선명하게 위에 얹는다.
 - 형식·스타일을 바꿀 때는 **무료 정지 화면 시안을 먼저 보여 주고 확인받은 뒤에만** 합성(크레딧)을 돌린다.
 
