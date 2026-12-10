@@ -10,7 +10,9 @@
   "oldPrivate": true,
   "title_v2": "순록 눈은 왜 겨울만 되면 파랗게 변할까?",
   "thumb_v2": "media/remake/reindeer/thumb_v2.png",
-  "thumb_v2_applied": true
+  "thumb_v2_applied": true,
+  "title_v3": "루돌프 눈이 겨울마다 파랗게 바뀐다고?",
+  "desc_v3": "그림·출처 줄 삭제(감독 지시 12/10)"
  },
  "ice": {
   "old": "ErO6EyWYi2Q",
@@ -23,7 +25,9 @@
   "oldPrivate": true,
   "title_v2": "얼음이 미끄러운 이유, 학교에서 배운 건 틀렸다",
   "thumb_v2": "media/remake/ice/thumb_v2.png",
-  "thumb_v2_applied": false
+  "thumb_v2_applied": false,
+  "title_v3": "얼음은 왜 미끄러울까? 과학자들도 아직 연구 중",
+  "desc_v3": "그림·출처 줄 삭제(감독 지시 12/10)"
  },
  "woodfrog": {
   "old": "eoFRaJgWMTk",
@@ -36,7 +40,9 @@
   "oldPrivate": true,
   "title_v2": "심장이 멈추고 꽁꽁 얼어도 봄에 살아나는 개구리",
   "thumb_v2": "media/remake/woodfrog/thumb_v2.png",
-  "thumb_v2_applied": false
+  "thumb_v2_applied": false,
+  "title_v3": "심장이 멈춰도 봄이면 다시 깨어나는 꽁꽁 개구리",
+  "desc_v3": "그림·출처 줄 삭제(감독 지시 12/10)"
  },
  "cloud": {
   "old": "bfJSylLTDVY",
@@ -49,7 +55,9 @@
   "oldPrivate": true,
   "title_v2": "500톤짜리 구름은 왜 하늘에서 안 떨어질까?",
   "thumb_v2": "media/remake/cloud/thumb_v2.png",
-  "thumb_v2_applied": false
+  "thumb_v2_applied": false,
+  "title_v3": "구름 하나가 코끼리 100마리 무게라고?",
+  "desc_v3": "그림·출처 줄 삭제(감독 지시 12/10)"
  },
  "sun": {
   "old": "cKcs1i0R2ks",
@@ -62,7 +70,9 @@
   "oldPrivate": true,
   "title_v2": "태양이 석탄처럼 탔다면 몇천 년 만에 꺼졌다",
   "thumb_v2": "media/remake/sun/thumb_v2.png",
-  "thumb_v2_applied": false
+  "thumb_v2_applied": false,
+  "title_v3": "태양이 불타는 거라면 벌써 꺼졌다고?",
+  "desc_v3": "그림·출처 줄 삭제(감독 지시 12/10)"
  },
  "spider": {
   "old": "Fk0NPrW7TE8",
@@ -75,7 +85,9 @@
   "oldPrivate": true,
   "title_v2": "날개 없는 거미가 하늘 4km까지 나는 방법",
   "thumb_v2": "media/remake/spider/thumb_v2.png",
-  "thumb_v2_applied": false
+  "thumb_v2_applied": false,
+  "title_v3": "날개도 없는 거미가 하늘을 난다고?",
+  "desc_v3": "그림·출처 줄 삭제(감독 지시 12/10)"
  },
  "geminid": {
   "old": "zKSJQaeu5kU",
@@ -88,7 +100,9 @@
   "oldPrivate": true,
   "title_v2": "이번 주 별똥별을 만든 건 혜성이 아니라 돌덩이",
   "thumb_v2": "media/remake/geminid/thumb_v2.png",
-  "thumb_v2_applied": false
+  "thumb_v2_applied": false,
+  "title_v3": "별똥별을 만든 범인, 혜성이 아니었다",
+  "desc_v3": "그림·출처 줄 삭제(감독 지시 12/10)"
  },
  "seahorse": {
   "old": "KrNxFl7igC4",
@@ -101,12 +115,15 @@
   "oldPrivate": true,
   "title_v2": "해마는 아빠가 임신한다, 태반까지 만들어서",
   "thumb_v2": "media/remake/seahorse/thumb_v2.png",
-  "thumb_v2_applied": false
+  "thumb_v2_applied": false,
+  "title_v3": "해마는 아빠가 아기를 낳는다고?",
+  "desc_v3": "그림·출처 줄 삭제(감독 지시 12/10)"
  },
  "_pillar_1830": {
   "postId": "dae1b06c-1fb9-4772-b6ac-d0dfd039d553",
   "videoId": "_O9u9BLWJI4",
   "publishAt": "2026-12-10T18:30:00+09:00",
-  "title_v2": "가로등 위로 솟는 빛기둥, 빛을 쏜 게 아니다"
+  "title_v2": "가로등 위로 솟는 빛기둥, 빛을 쏜 게 아니다",
+  "title_v3": "가로등에서 빛기둥이 솟아오른다고?"
  }
 }
