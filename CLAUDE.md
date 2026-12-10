@@ -37,6 +37,11 @@
 5. **장면 코드**: `studio/episodes/<id>.py` 를 새로 쓴다. `wood_frog.py`(최신 기준), `reindeer_eyes.py`, `ice_slippery.py` 참고. engine.py의 Video(이름, 상단 제목 2줄, 강조색), scene(길이, 함수), cap(시작, 끝, 자막). 자막 `**강조**`=강조색, `~~강조~~`=금색. 일러스트는 SVG로 직접 그리고 3~5초마다 새 정보. 실존 캐릭터·로고·사진 금지.
    - **훅 화면(엔진 자동, 12/8 감독 지시)**: 첫 1초는 상단 제목이 화면 가운데에 크게(약 118px, 외곽선) 뜨고 위로 올라가 자리 잡는다. 쇼츠는 피드에서 썸네일 없이 바로 재생되고, 자동 업로드분은 채널 목록에도 영상 화면이 썸네일로 뜨므로 상단 제목은 짧고 분명하게(제목 줄마다 980px 안, 핵심어는 `**강조**`). **썸네일 A를 `v.hook_art = image_art('media/YYYYMMDD_<id>_A_thumb.png')`로 넣으면 첫 0.6초는 그 그림으로 시작해 장면으로 넘어간다** — 첫 화면 = 썸네일. 매번 넣는다.
    - 상단 제목이 84px로 커졌으므로 장면 그림은 **y=470 아래**에 둔다(제목과 겹침 금지). 0.25초·0.75초·1.5초 스틸로 훅을 꼭 확인.
+   - **v2 형식(12/10 감독 지시, 잘 되는 과학 쇼츠 분석 반영 — 이후 기본)**: `v.v2 = True` + `v.cams`(장면마다 카메라 컷 2개) + `v.ambient`(화면을 꽉 채우는 움직이는 배경). 견본 `baby_heart_v2.py`, `light_pillar_v2.py`.
+     - 2~2.5초마다 컷, 컷마다 느린 줌. 상단 고정 제목·진행바 없음(처음 2.6초만 큰 질문). 자막은 흰 글씨+굵은 검은 외곽선 한 줄씩, 핵심어 노란색(#ffd23f).
+     - **화면·영상은 직접 만든다(크레딧 절약, 감독 지시)**: 그림은 SVG로 직접, 실사가 필요한 훅·마무리 장면은 `vidiq_find_broll`(1크레딧) 무료 Pexels 세로 영상을 compose 장면으로 끼우고 촬영자 표기(화면 하단 + 설명란). AI 이미지 생성은 쓰지 않는다.
+     - compose: 장면 = 내 무음 영상 구간들 + 실사 구간, 실사 구간 자막·훅·댓글 질문은 text overlay(`work/stock_overlays_1210.py` 참고), `soundEffects` = render_timed가 출력한 cuts에 `sfx://whoosh-air-swish-compact-01` 볼륨 0.35(무료), `music` = 채널 공용 배경음 `https://ai-music-tracks.s3.us-east-1.amazonaws.com/2749e7dc-6bc6-4040-87ad-b59a0e35dddb/bef68824-b6ca-4ab5-a9b9-33275f29899a.mp3`(volume 0.3, duckTo 0.16, fadeMs 400, loop) — 다시 만들지 않는다.
+     - 끝: 마지막 문장 뒷부분은 첫 장면(실사)으로 돌아가고 상단에 댓글 질문("○○ 본 적 있나요? / 댓글로 알려 주세요"). 구독 유도는 여전히 금지.
 6. **렌더**: 프레임 몇 장을 `engine.still()`로 뽑아 직접 보고 글자 잘림·겹침을 고친 뒤 `python3 studio/render_timed.py studio/episodes/<id>.py timings.json out/<id>.mp4` → 출력된 video_seconds와 voiceover 값을 기록. 영상은 무음.
 7. **올리기**: `media/YYYYMMDD_<id>.mp4`로 커밋·푸시 → `vidiq_video_upload` url=`https://raw.githubusercontent.com/kimkeratin/ohsangwan-media/main/media/...` → 그 videoUrl로 `vidiq_compose`(format vertical, 장면 1개 type video duration=video_seconds, voiceover={audioUrl: 내레이션 mcpJobId, startAtSeconds, trimStartSeconds, durationSeconds}, captions {style:"none"}) → `vidiq_job_poll` 완료 → 합성 videoUrl을 `vidiq_video_upload` url로 → uploadId.
 8. **썸네일 (감독 지시: 중요)** — 아래 썸네일 절차.
