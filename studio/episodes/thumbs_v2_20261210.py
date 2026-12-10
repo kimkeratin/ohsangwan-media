@@ -129,14 +129,14 @@ def seahorse():
 
 
 SPEC = {
-    "reindeer": (reindeer, ["순록 눈이", "**파랗게** 빛난다?"], "겨울에만", "cyan"),
-    "ice": (ice, ["얼음이 미끄러운 건", "**압력** 탓이 아니다"], "영하 20도", "cyan"),
-    "woodfrog": (frog, ["심장이 멈춰도", "**봄에** 깨어난다"], "꽁꽁 언 몸", "red"),
-    "cloud": (cloud, ["구름 한 덩이가", "**500톤**이라고?"], "코끼리 100마리", "blue"),
-    "sun": (sun, ["태양은 사실", "**불이** 아니다"], "1500만 도", "amber"),
-    "spider": (spider, ["날개 없는 거미가", "**하늘을** 난다"], "전기의 힘", "cyan"),
-    "geminid": (geminid, ["별똥별 엄마가", "**돌덩이**라고?"], "13~14일 밤", "amber"),
-    "seahorse": (seahorse, ["새끼를 낳는 건", "**아빠**라고?"], "수컷 임신", "red"),
+    "reindeer": (reindeer, ["루돌프 눈이", "**파래진다고?**"], "겨울 한정", "cyan"),
+    "ice": (ice, ["얼음이 미끄러운", "**진짜 이유**"], "아직 미스터리", "cyan"),
+    "woodfrog": (frog, ["꽁꽁 얼었는데", "**살아있다?!**"], "심장 정지", "red"),
+    "cloud": (cloud, ["구름 한 덩이", "**500톤**?!"], "코끼리 100마리", "blue"),
+    "sun": (sun, ["태양은 사실", "**안 탄다**"], "불 아님", "amber"),
+    "spider": (spider, ["날개도 없는데", "**하늘을 난다**"], "범인은 전기", "cyan"),
+    "geminid": (geminid, ["별똥별 범인", "**돌덩이**였다"], "이번 주 극대", "amber"),
+    "seahorse": (seahorse, ["해마는 아빠가", "**아기를 낳는다**"], "수컷 임신", "red"),
 }
 
 if __name__ == "__main__":
@@ -145,5 +145,5 @@ if __name__ == "__main__":
         fn, lines, pill, color = SPEC[name]
         D = os.path.join(ROOT, "media/remake", name)
         cov = os.path.join(D, "thumb_v2_art.png"); fn().image().save(cov)
-        thumb(cov, lines, pill, color, os.path.join(D, "thumb_v2.png"))
+        thumb(cov, lines, pill, color, os.path.join(D, "thumb_v3.png"))
         print(name)
