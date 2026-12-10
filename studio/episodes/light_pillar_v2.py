@@ -5,15 +5,33 @@ sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
 from engine import *
 import light_pillar as L
 
-v = Video("light_pillar_v2", ["가로등 빛기둥,", "빛은 **위로 안 간다?**"], L.AMB, bg=("#1c3360", "#04070e"))
+v = Video("light_pillar_v2", ["가로등 빛기둥,", "빛은 **위로 안 간다?**"], L.AMB, bg=("#26477e", "#060a14"))
 v.v2 = True
 v.hook_art = L.v.hook_art
 rr = random.Random(31)
 SNOW = [(rr.uniform(0, 1080), rr.uniform(0, 1920), rr.uniform(2, 6), rr.uniform(40, 120)) for _ in range(90)]
 
 
+rb = random.Random(5)
+SKY = []
+x = -20
+while x < 1100:
+    w = rb.uniform(70, 160); h = rb.uniform(80, 260)
+    wins = [(x + rb.uniform(10, w - 20), 1180 - rb.uniform(20, h - 20)) for _ in range(int(w * h / 3500))]
+    SKY.append((x, w, h, wins)); x += w + rb.uniform(-10, 20)
+FLAKES = [(rr.uniform(0, 1080), rr.uniform(0, 1920), rr.uniform(10, 22), rr.uniform(120, 200)) for _ in range(10)]
+
+
 def ambient(T):
-    return "".join(f'<circle cx="{(x + 25 * math.sin(T * .8 + i)) % 1080:.0f}" cy="{(y + sp * T) % 1920:.0f}" r="{r:.1f}" fill="#fff" opacity="{r / 9:.2f}"/>'
+    """꽉 찬 겨울밤 거리: 하늘 빛번짐 + 먼 건물 실루엣과 창불 + 앞쪽 큰 흐린 눈송이 + 내리는 눈."""
+    g = ['<rect x="0" y="700" width="1080" height="520" fill="#ffb547" opacity=".07" filter="url(#glow)"/>']
+    for x, w, h, wins in SKY:
+        g.append(f'<rect x="{x:.0f}" y="{1180 - h:.0f}" width="{w:.0f}" height="{h + 120:.0f}" fill="#0a1222" opacity=".85"/>')
+        g += [f'<rect x="{wx:.0f}" y="{wy:.0f}" width="10" height="14" fill="#ffcf7a" opacity=".55"/>' for wx, wy in wins]
+    g.append('<rect x="0" y="1180" width="1080" height="740" fill="#0b111d"/>')
+    g += [f'<circle cx="{(fx + 40 * math.sin(T * .6 + i)) % 1080:.0f}" cy="{(fy + sp * T) % 1920:.0f}" r="{r:.0f}" fill="#fff" opacity=".18" filter="url(#soft)"/>'
+          for i, (fx, fy, r, sp) in enumerate(FLAKES)]
+    return "".join(g) + "".join(f'<circle cx="{(x + 25 * math.sin(T * .8 + i)) % 1080:.0f}" cy="{(y + sp * T) % 1920:.0f}" r="{r:.1f}" fill="#fff" opacity="{r / 9:.2f}"/>'
                    for i, (x, y, r, sp) in enumerate(SNOW))
 
 
