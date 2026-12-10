@@ -67,3 +67,33 @@ def hourglass(p, x, y, top_sand=.5):
     h = int(12 * top_sand)
     p.poly([(x - h * .55, y - h), (x + h * .55, y - h), (x, y - 1)], "#ffcf6a", outline=None)
     p.poly([(x - 6, y + 13), (x + 6, y + 13), (x, y + 13 - (12 - h))], "#ffcf6a", outline=None)
+
+
+def spider(p, x, y, s=1.0, tiptoe=False):
+    """귀여운 거미(동그란 몸, 큰 눈)."""
+    for k, side in ((0, -1), (1, -1), (2, -1), (3, -1), (0, 1), (1, 1), (2, 1), (3, 1)):
+        a = math.radians(200 + k * 18) if side < 0 else math.radians(-20 - k * 18)
+        kx, ky = x + side * 5 * s, y + (k - 1.5) * 1.5 * s
+        fx, fy = kx + side * 6 * s, ky + (5 if not tiptoe else 7) * s
+        p.line([(x, y), (kx, ky - 2 * s), (fx, fy)], "#2a2230", 1, outline=None)
+    p.ell(x, y + (-2 if tiptoe else 0) * s, 4.5 * s, 4 * s, "#3a3044", outline=OUT, light="#5a5066")
+    p.ell(x, y - 4 * s, 3.2 * s, 2.8 * s, "#4a4054", outline=OUT)
+    for dx in (-1.2, 1.2):
+        p.ell(x + dx * s, y - 4.5 * s, 1.1 * s, 1.1 * s, "#ffffff", outline=None); p.dot(x + dx * s, y - 4.5 * s, "#1a1220")
+
+
+def silk(p, x, y, n=5, length=40, col="#e8f4ff"):
+    for k in range(n):
+        dx = (k - n // 2) * 3
+        p.line([(x, y), (x + dx * 2, y - length), (x + dx * 3, y - length - 8)], col, 1, outline=None)
+
+
+def ship(p, x, y):
+    p.poly([(x - 18, y), (x + 18, y), (x + 13, y + 7), (x - 13, y + 7)], "#8a5a3a", outline=OUT, shade="#6a4228")
+    p.line([(x, y), (x, y - 32)], "#5a3a2a", 2, outline=None); p.line([(x - 10, y - 4), (x - 10, y - 24)], "#5a3a2a", 1, outline=None)
+    p.poly([(x + 1, y - 30), (x + 15, y - 8), (x + 1, y - 6)], "#f4ecd8", outline=OUT, shade="#d8cca8")
+    p.poly([(x - 9, y - 22), (x - 1, y - 8), (x - 9, y - 6)], "#f4ecd8", outline=OUT)
+
+
+def bolt(p, x, y, s=1.0, col="#ffe066"):
+    p.poly([(x, y), (x + 5 * s, y), (x + 1 * s, y + 7 * s), (x + 5 * s, y + 7 * s), (x - 3 * s, y + 18 * s), (x, y + 9 * s), (x - 4 * s, y + 9 * s)], col, outline=OUT)
