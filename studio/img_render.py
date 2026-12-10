@@ -40,7 +40,8 @@ def rich_line(draw, text, cx, y, size, stroke=14, base=(255, 255, 255)):
 
 
 class Ep:
-    def __init__(self, images, caps, timings, cams, title, end_q=None, hook_img=None, overlays=None, snow=True, seed=1):
+    def __init__(self, images, caps, timings, cams, title, end_q=None, hook_img=None, overlays=None, snow=True, seed=1, pixel=False):
+        self.interp = cv2.INTER_NEAREST if pixel else cv2.INTER_LINEAR
         self.imgs = [load(p) for p in images]
         self.caps, self.T, self.cams = caps, timings, cams
         self.title, self.end_q = title, end_q
@@ -51,7 +52,7 @@ class Ep:
         self.win = [(st[i], st[i + 1] if i + 1 < len(st) else LEAD + timings[-1][0] + timings[-1][1] - base + TAIL) for i in range(len(st))]
         self.dur = self.win[-1][1]
         r = random.Random(seed)
-        self.flakes = [(r.uniform(0, W), r.uniform(0, H), r.choice([6, 6, 12]), r.uniform(60, 140), r.uniform(0, 6)) for _ in range(70)] if snow else []
+        self.flakes = [(r.uniform(0, W), r.uniform(0, H), r.choice([12, 12, 24]) if pixel else r.choice([6, 6, 12]), r.uniform(60, 140), r.uniform(0, 6)) for _ in range(70)] if snow else []
         self._cache = {}
 
     def cuts(self):
@@ -69,7 +70,7 @@ class Ep:
         w, h = W / z, H / z
         x0 = min(max(fx - w / 2, 0), W - w); y0 = min(max(fy - h / 2, 0), H - h)
         M = np.float32([[z, 0, -x0 * z], [0, z, -y0 * z]])
-        return cv2.warpAffine(self.imgs[k], M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT), (z, x0, y0)
+        return cv2.warpAffine(self.imgs[k], M, (W, H), flags=self.interp, borderMode=cv2.BORDER_REFLECT), (z, x0, y0)
 
     def text_layer(self, T, k):
         key = None
@@ -113,8 +114,8 @@ class Ep:
             sn = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sn)
             for (x, y, s, sp, ph) in self.flakes:
                 xx = (x + 20 * math.sin(T * 0.8 + ph)) % W; yy = (y + sp * T) % H
-                xx -= xx % 6; yy -= yy % 6
-                sd.rectangle([xx, yy, xx + s - 1, yy + s - 1], fill=(255, 255, 255, 200 if s == 6 else 140))
+                g = 12 if self.interp == cv2.INTER_NEAREST else 6; xx -= xx % g; yy -= yy % g
+                sd.rectangle([xx, yy, xx + s - 1, yy + s - 1], fill=(255, 255, 255, 200 if s in (6, 12) else 140))
             pil = Image.alpha_composite(pil, sn)
         # 자막 뒤 어둡게
         band = np.zeros((H, W, 4), np.uint8)
