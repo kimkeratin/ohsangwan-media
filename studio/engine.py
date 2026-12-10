@@ -54,6 +54,27 @@ class Video:
         self.pixel = 0        # 픽셀아트 모드: 블록 크기(px). 6이면 그림을 180x320 픽셀로 그려 키운다. 글자는 선명하게 유지
         self.pixel_colors = 32
         self.hook_art = None  # 썸네일 A 그림(SVG 조각, 1080x1920). 있으면 첫 1초는 이 그림으로 시작
+        # ── v2 형식(12/10 감독 지시: 잘 되는 쇼츠 분석 반영) ──
+        # 상단 고정 제목·진행바 없음(처음 HOOK2초만 큰 질문), 외곽선 한 줄 자막(\n 단위로 차례로),
+        # 장면마다 카메라 컷 2개(cams[k] = [(zoom, fx, fy), (zoom, fx, fy)])와 느린 줌, 배경 입자(ambient)
+        self.v2 = False
+        self.cams = None
+        self.ambient = None   # fn(T) -> SVG 조각 (장면 뒤에 깔리는 움직이는 배경)
+        self.HOOK2 = 2.6
+
+    def cut_times(self):
+        """v2: 장면 안 카메라 컷 시각(원래 시간축). 효과음 위치 계산용."""
+        out, acc = [], 0.0
+        for d, _ in self.scenes:
+            out += [acc, acc + d / 2]
+            acc += d
+        return out[1:]
+
+    def new_t(self, t_old):
+        if not self.warp: return t_old
+        for na, nb, oa, ob in self.warp:
+            if t_old < ob: return na + (nb - na) * max(0.0, t_old - oa) / (ob - oa)
+        return self.warp[-1][1]
 
     def scene(self, dur, fn): self.scenes.append((dur, fn))
     def cap(self, a, b, text): self.caps.append((a, b, text))
@@ -87,7 +108,61 @@ class Video:
         while max(measure(plain(l), size, "black") for l in self.title_lines) > 980 and size > 56: size -= 2
         return size
 
+    def header_v2(self, T):
+        if T >= self.HOOK2: return ""
+        op = 1 - prog(T, self.HOOK2 - 0.35, self.HOOK2)
+        if self.hook_art: op *= eio(prog(T, self.HOOK * 0.55, self.HOOK))
+        pop = back(prog(T, 0.0, 0.3)) if not self.hook_art else 1.0
+        size = self.title_size(112)
+        lh = size * 1.2
+        y0 = 400
+        out = [f'<g opacity="{op:.3f}" transform="translate(540 {y0}) scale({lerp(0.85, 1, pop):.3f}) translate(-540 {-y0})">']
+        for i, line in enumerate(self.title_lines):
+            out.append(txt(540, y0 + i * lh, rich(line, "#ffd23f"), round(size), weight=900,
+                           extra='stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke"'))
+        out.append('</g>')
+        return "".join(out)
+
+    def caption_v2(self, T):
+        # 자막 띠: 장면 그림 속 아래쪽 글자와 겹치지 않게 1340~1560을 어둡게 가린다
+        band = ('<defs><linearGradient id="capband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/>'
+                '<stop offset=".3" stop-color="#000" stop-opacity=".97"/><stop offset=".75" stop-color="#000" stop-opacity=".97"/>'
+                '<stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>'
+                '<rect x="0" y="1300" width="1080" height="300" fill="url(#capband)"/>')
+        return band + self._caption_v2_text(T)
+
+    def _caption_v2_text(self, T):
+        for a, b, text in self.caps:
+            if a <= T < b:
+                lines = text.split("\n")
+                w = [max(1, len(plain(l))) for l in lines]
+                tot = sum(w); acc = a
+                for l, n in zip(lines, w):
+                    e = acc + (b - a) * n / tot
+                    if T < e or l is lines[-1]:
+                        la, lb, line = acc, e, l
+                        break
+                    acc = e
+                op = min(eo(prog(T, la, la + 0.12)), 1 - prog(T, lb - 0.06, lb))
+                if self.hook_art: op *= eio(prog(T, self.HOOK * 0.55, self.HOOK))
+                size = 66
+                while measure(plain(line), size, "black") > 960 and size > 48: size -= 2
+                sc = lerp(0.9, 1.0, eo(prog(T, la, la + 0.15)))
+                return (f'<g opacity="{op:.3f}" transform="translate(540 1450) scale({sc:.3f}) translate(-540 -1450)">'
+                        + txt(540, 1450, rich(line, "#ffd23f").replace(f'fill="{ACC2}"', 'fill="#ffd23f"'), size, weight=900,
+                              extra='stroke="#000" stroke-width="14" stroke-linejoin="round" paint-order="stroke"') + '</g>')
+        return ""
+
+    def camera(self, k, t, d, body):
+        if not self.cams or k >= len(self.cams): return body
+        shot = 0 if t < d / 2 else 1
+        z, fx, fy = self.cams[k][shot]
+        u = (t if shot == 0 else t - d / 2) / (d / 2)
+        z = z * lerp(1.0, 1.07, eio(u))                   # 컷마다 느린 줌인
+        return (f'<g transform="translate(540 880) scale({z:.4f}) translate({-fx:.1f} {-fy:.1f})">{body}</g>')
+
     def header(self, T):
+        if self.v2: return self.header_v2(T)
         out = []
         # 제목: 0~0.55s 가운데 크게, 0.55~1.0s 위로 이동하며 작아짐
         k = 1.0 if self.hook_art else eio(prog(T, self.HOOK * 0.55, self.HOOK))
@@ -116,6 +191,7 @@ class Video:
         return "".join(out)
 
     def caption(self, T):
+        if self.v2: return self.caption_v2(T)
         for a, b, text in self.caps:
             if a <= T < b:
                 inn = eo(prog(T, a, a + 0.22)); out = 1 - prog(T, b - 0.15, b)
@@ -147,7 +223,13 @@ class Video:
                 fade = eo(prog(t, 0, 0.28)) if k > 0 else 1.0
                 fade *= 1 - prog(t, d - 0.18, d) if k < len(self.scenes) - 1 else 1.0
                 if k == 0 and not self.hook_art: fade *= lerp(0.35, 1.0, eio(prog(T, self.HOOK * 0.55, self.HOOK)))
-                body = f'<g opacity="{fade:.3f}">{fn(t, d)}</g>'
+                if self.v2:
+                    fade = (eo(prog(t, 0, 0.12)) if k > 0 else 1.0) * (1 - prog(t, d - 0.08, d) if k < len(self.scenes) - 1 else 1.0)
+                    art = self.camera(k, t, d, fn(t, d))
+                    amb = self.ambient(T) if self.ambient else ""
+                    body = f'{amb}<g opacity="{fade:.3f}">{art}</g>'
+                else:
+                    body = f'<g opacity="{fade:.3f}">{fn(t, d)}</g>'
                 break
             acc += d
         if self.hook_art and T < self.HOOK:

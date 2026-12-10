@@ -23,5 +23,9 @@ for k, (a, b, _) in enumerate(caps):
     nb = LEAD + (T[k + 1][0] - base) if k + 1 < len(T) else LEAD + (T[k][0] + T[k][1] - base) + TAIL
     warp.append((na, nb, oa, ob))
 v.warp = warp
-render(v, out)
-print(json.dumps({"video_seconds": round(warp[-1][1], 2), "voiceover": {"startAtSeconds": LEAD, "trimStartSeconds": round(base, 3), "durationSeconds": round(T[-1][0] + T[-1][1] - base, 3)}}))
+if len(sys.argv) > 4 and sys.argv[4] == '--dry': pass
+else: render(v, out)
+res = {"video_seconds": round(warp[-1][1], 2), "voiceover": {"startAtSeconds": LEAD, "trimStartSeconds": round(base, 3), "durationSeconds": round(T[-1][0] + T[-1][1] - base, 3)}}
+if getattr(v, "v2", False):
+    res["cuts"] = [round(v.new_t(c), 2) for c in v.cut_times()]   # 효과음(compose soundEffects) 위치
+print(json.dumps(res))
