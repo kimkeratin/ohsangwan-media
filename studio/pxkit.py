@@ -97,3 +97,38 @@ def ship(p, x, y):
 
 def bolt(p, x, y, s=1.0, col="#ffe066"):
     p.poly([(x, y), (x + 5 * s, y), (x + 1 * s, y + 7 * s), (x + 5 * s, y + 7 * s), (x - 3 * s, y + 18 * s), (x, y + 9 * s), (x - 4 * s, y + 9 * s)], col, outline=OUT)
+
+
+def seahorse(p, x, y, s=1.0, col="#ffb35c", sh="#d9843a", belly=1.0, flip=False):
+    """귀여운 해마(옆모습, S자 몸, 가는 주둥이, 말린 꼬리). belly>1이면 배가 볼록."""
+    f = -1 if flip else 1
+    X = lambda dx: x + f * dx * s
+    p.poly([(X(-2), y - 13 * s), (X(1), y - 16 * s), (X(3), y - 13 * s)], sh, outline=OUT)            # 머리 위 왕관
+    p.ell(x, y - 9 * s, 4 * s, 4 * s, col, outline=OUT, shade=sh)                                     # 머리
+    p.rect(min(X(3), X(10)), y - 9.5 * s, abs(X(10) - X(3)) + 1, max(1, 2 * s), col, outline=OUT)     # 가는 주둥이
+    p.ell(X(1), y + 1 * s, 3.5 * s, 6 * s, col, outline=OUT, shade=sh)                                # 몸통
+    if belly > 1.05: p.ell(X(3.5), y + 3 * s, 2.5 * belly * s, 4.5 * s, col, outline=OUT, shade=sh)  # 볼록한 배(육아낭)
+    for k in range(4): p.line([(X(-2), y + (-3 + 2.5 * k) * s), (X(3), y + (-3 + 2.5 * k) * s)], sh, 1, outline=None)   # 마디
+    pts = [(X(0), y + 6 * s), (X(-1), y + 11 * s), (X(1), y + 15 * s), (X(4), y + 15 * s), (X(5), y + 12 * s), (X(3), y + 11 * s)]
+    p.line(pts, col, max(1, int(2 * s)), outline=OUT)                                                  # 말린 꼬리
+    p.ell(X(-3.5), y - 1 * s, 1.5 * s, 3 * s, "#ffe0b0", outline=OUT)                                  # 등지느러미
+    p.dot(X(1), y - 10 * s, "#2a1a14"); p.dot(X(1.6), y - 10.6 * s, "#ffffff")
+    p.dot(X(-1), y - 7.5 * s, "#ff9aa0")
+
+
+def bubbles(p, n=12, seed=1, y0=0, y1=None):
+    r = random.Random(seed)
+    for _ in range(n): x, y = r.randrange(W), r.randrange(y0, H if y1 is None else y1); p.ell(x, y, 1, 1, "#cfefff", outline="#5fa8d8")
+
+
+def frog(p, x, y, s=1.0, col="#7ac85a", sh="#5aa83a", frozen=0.0):
+    if frozen > 0: col, sh = ("#9fd0d8", "#7ab0c0") if frozen > .5 else (col, sh)
+    p.ell(x, y + 3 * s, 9 * s, 6 * s, col, outline=OUT, shade=sh)
+    for dx in (-5, 5): p.ell(x + dx * s, y - 3 * s, 3 * s, 3 * s, col, outline=OUT); p.ell(x + dx * s, y - 3 * s, 1.5 * s, 1.5 * s, "#ffffff", outline=None); p.dot(x + dx * s, y - 3 * s, "#1a1a1a")
+    p.line([(x - 4 * s, y + 3 * s), (x + 4 * s, y + 3 * s)], OUT, 1, outline=None)
+    for dx in (-8, 8): p.ell(x + dx * s, y + 8 * s, 3 * s, 1.5 * s, col, outline=OUT)
+    p.dot(x - 6 * s, y + 2 * s, "#ff9aa0"); p.dot(x + 6 * s, y + 2 * s, "#ff9aa0")
+
+
+def heart(p, x, y, s=1.0, col="#ff5a6a"):
+    p.poly([(x, y + 5 * s), (x - 5 * s, y), (x - 5 * s, y - 2 * s), (x - 3 * s, y - 4 * s), (x, y - 2 * s), (x + 3 * s, y - 4 * s), (x + 5 * s, y - 2 * s), (x + 5 * s, y)], col, outline=OUT)
