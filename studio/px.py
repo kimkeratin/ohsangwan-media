@@ -18,7 +18,8 @@ class Px:
         self.a = np.zeros((H, W, 3), np.uint8); self.a[:] = hx(bg)
 
     # ── 배경 ──
-    def vgrad(self, cols, y0=0, y1=H, x0=0, x1=W):
+    def vgrad(self, cols, y0=0, y1=None, x0=0, x1=None):
+        y1 = H if y1 is None else y1; x1 = W if x1 is None else x1
         cols = [np.array(hx(c), float) for c in cols]
         for y in range(y0, y1):
             t = (y - y0) / max(1, y1 - y0 - 1) * (len(cols) - 1)
