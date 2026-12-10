@@ -132,3 +132,26 @@ def frog(p, x, y, s=1.0, col="#7ac85a", sh="#5aa83a", frozen=0.0):
 
 def heart(p, x, y, s=1.0, col="#ff5a6a"):
     p.poly([(x, y + 5 * s), (x - 5 * s, y), (x - 5 * s, y - 2 * s), (x - 3 * s, y - 4 * s), (x, y - 2 * s), (x + 3 * s, y - 4 * s), (x + 5 * s, y - 2 * s), (x + 5 * s, y)], col, outline=OUT)
+
+
+def reindeer(p, x, y, s=1.0, eye="#5fd8ff", glow=True, col="#8a5a3a", sh="#6a4228"):
+    """귀여운 순록 옆모습(머리 왼쪽)."""
+    p.ell(x + 8 * s, y + 6 * s, 11 * s, 7 * s, col, outline=OUT, shade=sh)                       # 몸
+    for dx in (0, 5, 12, 17): p.rect(x + dx * s, y + 11 * s, max(1, 2 * s), 8 * s, sh, outline=OUT)   # 다리
+    p.ell(x + 2 * s, y + 9 * s, 4 * s, 2.5 * s, "#f4ecd8", outline=None)                       # 배 털
+    p.rect(x - 4 * s, y - 4 * s, 5 * s, 8 * s, col, outline=OUT)                                # 목
+    p.ell(x - 6 * s, y - 7 * s, 6 * s, 4.5 * s, col, outline=OUT, shade=sh)                     # 머리
+    p.ell(x - 11 * s, y - 6 * s, 2 * s, 1.6 * s, "#3a2620", outline=None)                       # 코
+    for side in (-1, 1):                                                                         # 뿔
+        bx = x - 4 * s + side * 2 * s
+        p.line([(bx, y - 11 * s), (bx + side * 3 * s, y - 17 * s), (bx + side * 1 * s, y - 21 * s)], "#d9c08a", max(1, int(s)), outline=None)
+        p.line([(bx + side * 3 * s, y - 17 * s), (bx + side * 7 * s, y - 19 * s)], "#d9c08a", max(1, int(s)), outline=None)
+    if glow: p.glow(x - 6 * s, y - 8 * s, 4 * s, eye, 1.3)
+    p.ell(x - 6 * s, y - 8 * s, 1.4 * s, 1.4 * s, eye, outline=None); p.dot(x - 6.5 * s, y - 8.6 * s, "#ffffff")
+    p.ell(x + 19 * s, y + 2 * s, 2 * s, 1.5 * s, "#f4ecd8", outline=None)                      # 꼬리
+
+
+def eye_big(p, x, y, r, iris="#5fd8ff"):
+    p.ell(x, y, r, r * .8, "#ffffff", outline=OUT)
+    p.ell(x, y, r * .55, r * .55, iris, outline=OUT); p.ell(x, y, r * .25, r * .25, "#1a1a2a", outline=None)
+    p.ell(x - r * .2, y - r * .2, r * .1 + 1, r * .1 + 1, "#ffffff", outline=None)
